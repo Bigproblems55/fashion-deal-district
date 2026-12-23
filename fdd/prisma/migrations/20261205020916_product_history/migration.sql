@@ -1,0 +1,1 @@
+-- The referral program migration creates referralCode with this default.

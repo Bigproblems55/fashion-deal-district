@@ -1,0 +1,557 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // url      = process.env("DATABASE_URL")
+}
+
+model Product {
+  wooProduct WooProduct?
+  seoTitle                 String?
+  seoDescription           String?
+  id                       String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                     String
+  slug                     String        @unique(map: "product_slug_idx")
+  supplierSku              String?
+  specifications           Json?
+  variants                 Json?
+  category                 String
+  images                   String[]
+  brand                    String
+  color                    String        @default("Unspecified")
+  style                    String        @default("Unspecified")
+  gender                   String        @default("Unisex")
+  description              String
+  stock                    Int
+  originalPrice            Decimal       @db.Decimal(12, 2)
+  price                    Decimal       @default(0) @db.Decimal(12, 2)
+  brandPrice               Decimal?      @db.Decimal(12, 2)
+  salePrice                Decimal?      @db.Decimal(12, 2)
+  rating                   Decimal       @default(0) @db.Decimal(3, 2)
+  numReviews               Int           @default(0)
+  isFeatured               Boolean       @default(false)
+  sponsoredFrame           String?
+  diamondAdvertiserId      String?       @db.Uuid
+  adHidden                 Boolean       @default(false)
+  diamondShippingFee       Decimal?      @db.Decimal(12, 2)
+  banner                   String?
+  pageFeaturedBanner       String?
+  bannerWidth              Int           @default(1920)
+  bannerHeight             Int           @default(680)
+  pageFeaturedBannerWidth  Int           @default(1920)
+  pageFeaturedBannerHeight Int           @default(680)
+  createdAt                DateTime      @default(now()) @db.Timestamp(6)
+  orderItems               OrderItem[]
+  Review                   Review[]
+  productViews             ProductView[]
+  wishlistItems            WishlistItem[]
+
+  @@index([diamondAdvertiserId])
+  @@index([color])
+  @@index([gender])
+  @@index([style])
+  @@index([supplierSku])
+}
+
+model CatalogPricing {
+  id            Int     @id
+  useBrandPrice Boolean @default(false)
+}
+
+model User {
+  id                        String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                      String            @default("NO_NAME")
+  email                     String            @unique(map: "user_email_idx")
+  emailVerified             DateTime?         @db.Timestamp(6)
+  image                     String?
+  password                  String?
+  role                      String            @default("user")
+  username                  String?           @unique
+  phone                     String?
+  company                   String?
+  website                   String?
+  advertisingBudget         Decimal?          @db.Decimal(12, 2)
+  address                   Json?             @db.Json
+  paymentMethod             String?
+  createdAt                 DateTime          @default(now())
+  updatedAt                 DateTime          @updatedAt
+  account                   Account[]
+  session                   Session[]
+  Cart                      Cart[]
+  orders                    Order[]
+  Review                    Review[]
+  feedback                  OrderFeedback[]
+  contactFeedback           ContactFeedback[]
+  supportTickets            SupportTicket[]
+  productViews              ProductView[]
+  showViewedProducts        Boolean           @default(true)
+  wishlistItems             WishlistItem[]
+  showWishlist              Boolean           @default(true)
+  rewardPoints              Int               @default(0)
+  accountCredit             Decimal           @default(0) @db.Decimal(12, 2)
+  newCustomerCouponEligible Boolean           @default(true)
+  referralCode              String            @unique @default(dbgenerated("upper(substr(replace((gen_random_uuid())::text, '-'::text, ''::text), 1, 12))"))
+  referredById              String?           @db.Uuid
+  referralRewardAwardedAt   DateTime?         @db.Timestamp(6)
+  referralQualifiedOrderId  String?           @unique @db.Uuid
+  referrer                  User?             @relation("CustomerReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals                 User[]            @relation("CustomerReferrals")
+  referralQualifiedOrder    Order?            @relation("ReferralQualifiedOrder", fields: [referralQualifiedOrderId], references: [id], onDelete: SetNull)
+  analyticsEvents           AnalyticsEvent[]
+  adSubscriptions           AdvertiserSubscription[]
+  adCampaigns               AdvertiserCampaign[]
+  sponsoredProducts         SponsoredProduct[]
+  diamondProductSubmissions DiamondProductSubmission[]
+  productAddonPurchases     AdvertiserProductAddonPurchase[]
+  productAddonSubmissions   AdvertiserProductAddonSubmission[]
+  fulfillmentWebhookUrl     String?
+  fulfillmentWebhookSecret  String?
+  stripeConnectAccountId    String?
+  paypalPayoutEmail         String?
+  bannedAt                  DateTime?         @db.Timestamp(6)
+  banReason                 String?
+  notifications             Notification[]
+
+  @@index([referredById])
+}
+
+model Notification {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @db.Uuid
+  type      String
+  title     String
+  message   String
+  link      String?
+  readAt    DateTime? @db.Timestamp(6)
+  createdAt DateTime  @default(now()) @db.Timestamp(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model IpBan {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ipAddress String   @unique
+  reason    String?
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+
+  @@index([createdAt])
+}
+
+model Coupon {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String   @unique
+  percentOff  Int
+  availableAt DateTime @db.Timestamp(6)
+  expiresAt   DateTime @db.Timestamp(6)
+  createdAt   DateTime @default(now()) @db.Timestamp(6)
+  updatedAt   DateTime @updatedAt
+  orders      Order[]
+
+  @@index([availableAt, expiresAt])
+}
+
+model Account {
+  userId            String   @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @id //@id makes it the Primary Key
+  userId       String   @db.Uuid
+  expires      DateTime @db.Timestamp(6)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now()) @db.Timestamp(6)
+  updatedAt    DateTime @updatedAt
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Cart {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String?  @db.Uuid
+  sessionCartId String
+  items         Json[]   @default([]) @db.Json
+  itemsPrice    Decimal  @db.Decimal(12, 2)
+  totalPrice    Decimal  @db.Decimal(12, 2)
+  shippingPrice Decimal  @db.Decimal(12, 2)
+  taxPrice      Decimal  @db.Decimal(12, 2)
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+  user          User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  supplierAllocations SupplierAllocation[]
+  shipmentTracking String?
+  shippingExtendedAt DateTime?
+  delayRefundRequestedAt DateTime?
+  delayRefundedAt DateTime?
+  id                    String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                String?        @db.Uuid
+  guestEmail            String?
+  guestPhone            String?
+  guestAccessToken      String?        @unique
+  shippingAddress       Json           @db.Json
+  paymentMethod         String
+  paymentResult         Json?          @db.Json
+  stripeTaxCalculationId String?
+  itemsPrice            Decimal        @db.Decimal(12, 2)
+  shippingPrice         Decimal        @db.Decimal(12, 2)
+  taxPrice              Decimal        @db.Decimal(12, 2)
+  totalPrice            Decimal        @db.Decimal(12, 2)
+  pointsRedeemed        Int            @default(0)
+  pointsDiscount        Decimal        @default(0) @db.Decimal(12, 2)
+  couponId              String?        @db.Uuid
+  couponCode            String?
+  couponPercentOff      Int?
+  couponDiscount        Decimal        @default(0) @db.Decimal(12, 2)
+  isPaid                Boolean        @default(false)
+  isDelivered           Boolean        @default(false)
+  deliveredAt           DateTime?      @db.Timestamp(6)
+  returnDeclinedAt      DateTime?      @db.Timestamp(6)
+  rewardPointsAwardedAt DateTime?      @db.Timestamp(6)
+  createdAt             DateTime       @default(now()) @db.Timestamp(6)
+  user                  User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items                 OrderItem[] //instructor does orderitem here but we do this
+  returnRequest         ReturnRequest?
+  feedback              OrderFeedback?
+  coupon                Coupon?        @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  accountCreditDiscount Decimal        @default(0) @db.Decimal(12, 2)
+  qualifiedReferral     User?          @relation("ReferralQualifiedOrder")
+
+  @@index([couponId])
+}
+
+model OrderFeedback {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId        String   @unique @db.Uuid
+  userId         String   @db.Uuid
+  referralSource String
+  experience     String?
+  questions      String?
+  createdAt      DateTime @default(now()) @db.Timestamp(6)
+  updatedAt      DateTime @updatedAt
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ContactFeedback {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @db.Uuid
+  reason    String?
+  rating    Int
+  message   String
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model SupportTicket {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String    @db.Uuid
+  subject       String
+  message       String
+  adminResponse String?
+  status        String    @default("PENDING")
+  viewedAt      DateTime? @db.Timestamp(6)
+  respondedAt   DateTime? @db.Timestamp(6)
+  resolvedAt    DateTime? @db.Timestamp(6)
+  createdAt     DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime  @updatedAt @db.Timestamp(6)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ReturnRequest {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId           String    @unique @db.Uuid
+  status            String    @default("REQUESTED")
+  items             Json      @db.Json
+  refundSubtotal    Decimal   @db.Decimal(12, 2)
+  shippingDeduction Decimal   @default(0) @db.Decimal(12, 2)
+  trackingNumber    String    @unique
+  returnAddress     String?
+  addressProvidedAt DateTime? @db.Timestamp(6)
+  createdAt         DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime  @updatedAt
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model OrderItem {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId   String  @db.Uuid
+  productId String  @db.Uuid
+  qty       Int
+  price     Decimal @db.Decimal(12, 2)
+  name      String
+  slug      String
+  image     String
+  styleNumber Int?
+  variation   String?
+  color       String?
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, productId])
+}
+
+model Review {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId             String?  @db.Uuid
+  productId          String?  @db.Uuid
+  rating             Int
+  title              String
+  description        String
+  isVerifiedPurchase Boolean  @default(true)
+  createdAt          DateTime @default(now()) @db.Timestamp(6)
+
+  user    User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductView {
+  userId        String   @db.Uuid
+  productId     String   @db.Uuid
+  viewCount     Int      @default(1)
+  firstViewedAt DateTime @default(now()) @db.Timestamp(6)
+  lastViewedAt  DateTime @updatedAt @db.Timestamp(6)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([userId, viewCount])
+  @@index([productId])
+}
+
+model WishlistItem {
+  userId    String   @db.Uuid
+  productId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([userId, createdAt])
+  @@index([productId])
+}
+
+model AnalyticsEvent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type        String
+  path        String
+  pageTitle   String?
+  referrer    String?
+  searchQuery String?
+  target      String?
+  ipAddress   String?
+  sessionId   String
+  userId      String?  @db.Uuid
+  metadata    Json?    @db.JsonB
+  createdAt   DateTime @default(now()) @db.Timestamp(6)
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([type, createdAt])
+  @@index([path, createdAt])
+  @@index([sessionId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model AnalyticsSectionClear {
+  section   String   @id
+  clearedAt DateTime @default(now()) @db.Timestamp(6)
+}
+
+model AdvertiserSubscription {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String    @db.Uuid
+  tier              String
+  duration          String
+  amount            Decimal   @db.Decimal(12, 2)
+  provider          String
+  status            String    @default("pending")
+  providerPaymentId String?   @unique
+  startsAt          DateTime? @db.Timestamp(6)
+  endsAt            DateTime? @db.Timestamp(6)
+  createdAt         DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime  @updatedAt
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, endsAt])
+}
+
+model AdvertiserCampaign {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @db.Uuid
+  tier         String
+  placement    String    @default("primary")
+  imageUrl     String
+  width        Int
+  height       Int
+  targetUrl    String?
+  status       String    @default("pending")
+  denialReason String?
+  reviewedAt   DateTime? @db.Timestamp(6)
+  createdAt    DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt    DateTime  @default(now()) @updatedAt @db.Timestamp(6)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@unique([userId, tier, placement])
+}
+
+model SponsoredProduct {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @db.Uuid
+  tier         String    @default("Platinum")
+  productName  String
+  imageUrl     String
+  targetUrl    String
+  frame        String?
+  status       String    @default("pending")
+  denialReason String?
+  reviewedAt   DateTime? @db.Timestamp(6)
+  createdAt    DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt    DateTime  @updatedAt
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, updatedAt])
+  @@unique([userId, tier])
+}
+
+model DiamondProductSubmission {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String    @db.Uuid
+  productId     String?   @unique @db.Uuid
+  productName   String
+  requestedSlug String
+  imageUrl      String
+  price         Decimal   @db.Decimal(12, 2)
+  inventory     Int
+  shippingFee   Decimal   @db.Decimal(12, 2)
+  description   String
+  specifications Json     @db.JsonB
+  frame         String?
+  status        String    @default("pending")
+  denialReason  String?
+  reviewedAt    DateTime? @db.Timestamp(6)
+  createdAt     DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId])
+  @@index([status, updatedAt])
+}
+
+model AdvertiserProductAddonPurchase {
+  id                       String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                   String    @db.Uuid
+  tier                     String
+  slugQuantity             Int       @default(0)
+  clickThroughQuantity     Int       @default(0)
+  remainingSlugQuantity    Int       @default(0)
+  remainingClickThroughQuantity Int  @default(0)
+  unitPrice                Decimal   @db.Decimal(12, 2)
+  amount                   Decimal   @db.Decimal(12, 2)
+  provider                 String
+  providerPaymentId        String?   @unique
+  status                   String    @default("pending")
+  paidAt                   DateTime? @db.Timestamp(6)
+  createdAt                DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt                DateTime  @updatedAt
+  user                     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissions              AdvertiserProductAddonSubmission[]
+
+  @@index([userId, status, createdAt])
+}
+
+model AdvertiserProductAddonSubmission {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @db.Uuid
+  purchaseId     String    @db.Uuid
+  productId      String?   @unique @db.Uuid
+  tier           String
+  type           String
+  productName    String
+  imageUrl       String
+  targetUrl      String?
+  requestedSlug  String?
+  price          Decimal?  @db.Decimal(12, 2)
+  inventory      Int?
+  shippingFee    Decimal?  @db.Decimal(12, 2)
+  description    String?
+  specifications Json?     @db.JsonB
+  frame          String?
+  status         String    @default("pending")
+  denialReason   String?
+  reviewedAt     DateTime? @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt      DateTime  @updatedAt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purchase       AdvertiserProductAddonPurchase @relation(fields: [purchaseId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status, createdAt])
+  @@index([status, updatedAt])
+}
+
+model SeoSettings {
+  id          Int    @id
+  title       String
+  description String
+  keywords    String
+  image       String
+  google      String
+  bing        String
+}
+
+model WooProduct {
+  productId String @id @db.Uuid
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  shop String
+  shippingCents Int
+}
+
+model SupplierAllocation {
+  orderId String @db.Uuid
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  channel String
+  shop String
+  amount Decimal @db.Decimal(14,2)
+  @@id([orderId, channel, shop])
+}

@@ -1,0 +1,3 @@
+ALTER TABLE "Product"
+ADD COLUMN "pageFeaturedBannerWidth" INTEGER NOT NULL DEFAULT 1920,
+ADD COLUMN "pageFeaturedBannerHeight" INTEGER NOT NULL DEFAULT 680;
