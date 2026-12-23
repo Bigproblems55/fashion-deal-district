@@ -1,0 +1,73 @@
+.syncee-admin {
+    max-width: 720px;
+}
+
+.syncee-admin .syncee-logo-container {
+    margin: 1.5rem 0;
+}
+
+.syncee-admin .syncee-logo {
+    max-width: 220px;
+    height: auto;
+    display: block;
+}
+
+.syncee-admin .syncee-step {
+    display: none;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.syncee-admin .syncee-step h2 {
+    margin-top: 0;
+}
+
+.syncee-admin .syncee-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 1rem 0 0;
+}
+
+.syncee-admin .syncee-refresh {
+    margin: 1.5rem 0 0;
+}
+
+.syncee-admin .syncee-support,
+.syncee-admin .syncee-help-links {
+    color: #50575e;
+    font-size: 13px;
+}
+
+.syncee-admin .syncee-help-links a {
+    text-decoration: none;
+}
+
+.syncee-admin .syncee-help-links a:hover,
+.syncee-admin .syncee-help-links a:focus {
+    text-decoration: underline;
+}
+
+/* Requirements table built by JS/index.js generateTable() */
+.syncee-admin .syncee-table {
+    border-collapse: collapse;
+    margin: 0 0 1rem;
+    width: 100%;
+}
+
+.syncee-admin .syncee-th,
+.syncee-admin .syncee-td {
+    border: 1px solid #c3c4c7;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.syncee-admin .syncee-th {
+    background: #f6f7f7;
+    font-weight: 600;
+}
