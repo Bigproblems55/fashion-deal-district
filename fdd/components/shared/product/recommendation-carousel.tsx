@@ -16,6 +16,7 @@ type Recommendation = {
   brand: string;
   category: string;
   images: string[];
+  stock: number;
   price: string | number;
   salePrice?: string | number | null;
 };
@@ -75,7 +76,12 @@ export default function RecommendationCarousel({
                       {!vertical && <span className="text-xs text-muted-foreground">{product.category}</span>}
                       <SalePrice price={product.price} salePrice={product.salePrice} className="text-base" />
                     </div>
-                    <CartArtwork />
+                    {product.stock <= 0 ? (
+                      <span className="text-sm text-destructive">Out of stock (0)</span>
+                    ) : <>
+                      <span className="text-sm">{product.stock} in stock</span>
+                      <CartArtwork />
+                    </>}
                   </div>
                 </Link>
                 {wishlist && (

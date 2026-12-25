@@ -19,9 +19,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/">) {
         <div className="border-b container mx-auto">
             <div className="flex items-center h-16 px-4">
                 <Link href="/" className="w-22">
-                <Image src="/images/soleshoefootwearlogo.webp" 
-                    height={48}
-                    width={48}
+                <Image src="/images/whitebgLogo.webp" width={152} height={21}
                     alt={APP_NAME}
                 />
                 </Link>

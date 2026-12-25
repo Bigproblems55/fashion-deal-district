@@ -18,9 +18,7 @@ export default async function UserLayout({ children }: LayoutProps<"/">) {
         <div className="border-b container mx-auto">
             <div className="flex min-h-16 flex-wrap items-center gap-y-2 px-4 py-2">
                 <Link href="/" className="w-22">
-                <Image src="/images/soleshoefootwearlogo.webp" 
-                    height={48}
-                    width={48}
+                <Image src="/images/whitebgLogo.webp" width={152} height={21}
                     alt={APP_NAME}
                 />
                 </Link>

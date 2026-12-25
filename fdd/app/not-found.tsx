@@ -14,7 +14,7 @@ const NotFoundPage = () => {
   },[router]);
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
-      <Image src="/images/soleshoefootwearlogo.webp" width={48} height={48} 
+      <Image src="/images/whitebgLogo.webp" width={240} height={33}
       alt={`${APP_NAME} logo`} priority={true}/>
       <div className="w-full max-w-md rounded-lg 
       border bg-card p-6 

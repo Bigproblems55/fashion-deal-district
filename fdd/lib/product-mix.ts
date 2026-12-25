@@ -2,6 +2,24 @@ import { createHash } from 'node:crypto';
 
 type Item = { id: string; category: string };
 
+// Paginate across two independently mixed groups without dropping results at
+// the boundary when the available group ends halfway through a page.
+export function availableFirstPage<T extends Item & { stock: number }>(items: T[], size: number, page: number, seed: string) {
+  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(size) || size < 1) return [];
+  const available = items.filter(item => item.stock > 0);
+  const start = (page - 1) * size;
+  const result = mixedPage(available, size, page, seed);
+  if (result.length === size) return result;
+  const soldOut = items.filter(item => item.stock <= 0);
+  const offset = Math.max(0, start - available.length);
+  const soldOutPage = Math.floor(offset / size) + 1;
+  const remainder = mixedPage(soldOut, size, soldOutPage, seed).slice(offset % size);
+  if (result.length + remainder.length < size && offset % size !== 0) {
+    remainder.push(...mixedPage(soldOut, size, soldOutPage + 1, seed));
+  }
+  return result.concat(remainder.slice(0, size - result.length));
+}
+
 function groups<T extends Item>(items: T[]) {
   const buckets = new Map<string, T[]>();
   for (const item of items) {

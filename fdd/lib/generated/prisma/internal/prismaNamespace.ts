@@ -424,7 +424,9 @@ export const ModelName = {
   DiamondProductSubmission: 'DiamondProductSubmission',
   AdvertiserProductAddonPurchase: 'AdvertiserProductAddonPurchase',
   AdvertiserProductAddonSubmission: 'AdvertiserProductAddonSubmission',
-  SeoSettings: 'SeoSettings'
+  SeoSettings: 'SeoSettings',
+  WooProduct: 'WooProduct',
+  SupplierAllocation: 'SupplierAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -440,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "catalogPricing" | "user" | "notification" | "ipBan" | "coupon" | "account" | "session" | "verificationToken" | "cart" | "order" | "orderFeedback" | "contactFeedback" | "supportTicket" | "returnRequest" | "orderItem" | "review" | "productView" | "wishlistItem" | "analyticsEvent" | "analyticsSectionClear" | "advertiserSubscription" | "advertiserCampaign" | "sponsoredProduct" | "diamondProductSubmission" | "advertiserProductAddonPurchase" | "advertiserProductAddonSubmission" | "seoSettings"
+    modelProps: "product" | "catalogPricing" | "user" | "notification" | "ipBan" | "coupon" | "account" | "session" | "verificationToken" | "cart" | "order" | "orderFeedback" | "contactFeedback" | "supportTicket" | "returnRequest" | "orderItem" | "review" | "productView" | "wishlistItem" | "analyticsEvent" | "analyticsSectionClear" | "advertiserSubscription" | "advertiserCampaign" | "sponsoredProduct" | "diamondProductSubmission" | "advertiserProductAddonPurchase" | "advertiserProductAddonSubmission" | "seoSettings" | "wooProduct" | "supplierAllocation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2516,6 +2518,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WooProduct: {
+      payload: Prisma.$WooProductPayload<ExtArgs>
+      fields: Prisma.WooProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WooProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WooProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        findFirst: {
+          args: Prisma.WooProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WooProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        findMany: {
+          args: Prisma.WooProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>[]
+        }
+        create: {
+          args: Prisma.WooProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        createMany: {
+          args: Prisma.WooProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WooProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>[]
+        }
+        delete: {
+          args: Prisma.WooProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        update: {
+          args: Prisma.WooProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.WooProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WooProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WooProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.WooProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WooProductPayload>
+        }
+        aggregate: {
+          args: Prisma.WooProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWooProduct>
+        }
+        groupBy: {
+          args: Prisma.WooProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WooProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WooProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WooProductCountAggregateOutputType> | number
+        }
+      }
+    }
+    SupplierAllocation: {
+      payload: Prisma.$SupplierAllocationPayload<ExtArgs>
+      fields: Prisma.SupplierAllocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SupplierAllocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SupplierAllocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        findFirst: {
+          args: Prisma.SupplierAllocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SupplierAllocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        findMany: {
+          args: Prisma.SupplierAllocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>[]
+        }
+        create: {
+          args: Prisma.SupplierAllocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        createMany: {
+          args: Prisma.SupplierAllocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SupplierAllocationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>[]
+        }
+        delete: {
+          args: Prisma.SupplierAllocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        update: {
+          args: Prisma.SupplierAllocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SupplierAllocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SupplierAllocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SupplierAllocationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>[]
+        }
+        upsert: {
+          args: Prisma.SupplierAllocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupplierAllocationPayload>
+        }
+        aggregate: {
+          args: Prisma.SupplierAllocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupplierAllocation>
+        }
+        groupBy: {
+          args: Prisma.SupplierAllocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupplierAllocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SupplierAllocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupplierAllocationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3043,6 +3193,25 @@ export const SeoSettingsScalarFieldEnum = {
 export type SeoSettingsScalarFieldEnum = (typeof SeoSettingsScalarFieldEnum)[keyof typeof SeoSettingsScalarFieldEnum]
 
 
+export const WooProductScalarFieldEnum = {
+  productId: 'productId',
+  shop: 'shop',
+  shippingCents: 'shippingCents'
+} as const
+
+export type WooProductScalarFieldEnum = (typeof WooProductScalarFieldEnum)[keyof typeof WooProductScalarFieldEnum]
+
+
+export const SupplierAllocationScalarFieldEnum = {
+  orderId: 'orderId',
+  channel: 'channel',
+  shop: 'shop',
+  amount: 'amount'
+} as const
+
+export type SupplierAllocationScalarFieldEnum = (typeof SupplierAllocationScalarFieldEnum)[keyof typeof SupplierAllocationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3373,6 +3542,8 @@ export type GlobalOmitConfig = {
   advertiserProductAddonPurchase?: Prisma.AdvertiserProductAddonPurchaseOmit
   advertiserProductAddonSubmission?: Prisma.AdvertiserProductAddonSubmissionOmit
   seoSettings?: Prisma.SeoSettingsOmit
+  wooProduct?: Prisma.WooProductOmit
+  supplierAllocation?: Prisma.SupplierAllocationOmit
 }
 
 /* Types for Logging */

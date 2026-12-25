@@ -14,8 +14,8 @@ const ProductList = ({data,title,limit}: {data: Product[]; title?: string; limit
     ))}
       </div>
     ):(
-      <div>
-        <p>No products found </p>
+      <div className="district-empty">
+        <p>No products found</p>
       </div>
     )
 }

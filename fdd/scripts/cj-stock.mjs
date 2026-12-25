@@ -24,9 +24,9 @@ async function api(path, body) {
   if (!j.result) throw new Error("CJ " + j.code);
   return j.data;
 }
-if (env.DIRECT_URL !== env.DATABASE_URL.replace("-pooler.", "."))
+if (env.DIRECT_URL && env.DIRECT_URL !== env.DATABASE_URL.replace("-pooler.", "."))
   throw Error("Database mismatch");
-const url = new URL(env.DIRECT_URL);
+const url = new URL(env.DIRECT_URL || env.DATABASE_URL);
 url.searchParams.delete("sslmode");
 const db = new pg.Pool({
   connectionString: url.href,

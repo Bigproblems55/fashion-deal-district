@@ -22,8 +22,8 @@ export type SponsoredProduct = {
 
 const frameOptions = [
   { value: 'none', label: 'No frame', image: null },
-  { value: 'frameAD1', label: 'Frame 1', image: '/images/frameAD1.svg' },
-  { value: 'framead2', label: 'Frame 2', image: '/images/framead2.svg' },
+  { value: 'frameAD1', label: 'Frame 1', image: '/images/frame1.webp' },
+  { value: 'framead2', label: 'Frame 2', image: '/images/frame2.webp' },
 ] as const;
 
 export default function SponsoredProductManager({ product }: { product: SponsoredProduct | null }) {

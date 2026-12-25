@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { toast } from "sonner"
 import { addItemToCart, moveCartItemToWishlist, removeItemFromCart } from "@/lib/actions/cart.actions";
-import {ArrowRight, Heart, Loader,Minus, Plus}from "lucide-react";
+import {Heart, Loader,Minus, Plus}from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
 import { Table, TableBody, TableHead, TableHeader, TableRow, TableCell } from "@/components/ui/table";
@@ -114,16 +114,15 @@ const CartTable = ({cart, wishlistAvailable}:{cart?: Cart; wishlistAvailable: bo
                             </p>
                         </div>
                         <p className="mb-3 text-center text-sm">Shipping {cart.items.every(item => item.shipping) ? formatCurrency(cart.shippingPrice) : 'calculated at checkout'}</p>
-                        <Button className="w-full" disabled={isPending} onClick={()=> 
+                        <Button aria-label="Proceed to Checkout" className="w-full h-auto bg-transparent hover:bg-transparent p-0" disabled={isPending} onClick={()=>
                             startTransition(() => router.push ('/shipping-address'))}>
                                 {
                                     isPending ? (
                                         <Loader className="w-4 h-4 animate-spin" />
                                     ): (
-                                        <ArrowRight className="w-4 h-4" />
+                                        <Image src="/images/checkout.webp" width={708} height={176} alt="" className="w-full max-w-60 h-auto" />
                                     )
-                                }{' '}
-                                Proceed to Checkout
+                                }
                             </Button>
                         
                     </CardContent>

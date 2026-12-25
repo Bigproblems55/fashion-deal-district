@@ -78,7 +78,9 @@ export const ModelName = {
   DiamondProductSubmission: 'DiamondProductSubmission',
   AdvertiserProductAddonPurchase: 'AdvertiserProductAddonPurchase',
   AdvertiserProductAddonSubmission: 'AdvertiserProductAddonSubmission',
-  SeoSettings: 'SeoSettings'
+  SeoSettings: 'SeoSettings',
+  WooProduct: 'WooProduct',
+  SupplierAllocation: 'SupplierAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -583,6 +585,25 @@ export const SeoSettingsScalarFieldEnum = {
 } as const
 
 export type SeoSettingsScalarFieldEnum = (typeof SeoSettingsScalarFieldEnum)[keyof typeof SeoSettingsScalarFieldEnum]
+
+
+export const WooProductScalarFieldEnum = {
+  productId: 'productId',
+  shop: 'shop',
+  shippingCents: 'shippingCents'
+} as const
+
+export type WooProductScalarFieldEnum = (typeof WooProductScalarFieldEnum)[keyof typeof WooProductScalarFieldEnum]
+
+
+export const SupplierAllocationScalarFieldEnum = {
+  orderId: 'orderId',
+  channel: 'channel',
+  shop: 'shop',
+  amount: 'amount'
+} as const
+
+export type SupplierAllocationScalarFieldEnum = (typeof SupplierAllocationScalarFieldEnum)[keyof typeof SupplierAllocationScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -18,7 +18,7 @@ export default async function AdvertiserSignUpPage() {
       <Card>
         <CardHeader className="space-y-4 text-center">
           <Link href="/" className="flex-center">
-            <Image src="/images/soleshoefootwearlogo.webp" width={90} height={90} alt={`${APP_NAME} logo`} priority />
+            <Image src="/images/whitebgLogo.webp" width={240} height={33} alt={`${APP_NAME} logo`} priority />
           </Link>
           <CardTitle className="text-2xl">Create an advertiser account</CardTitle>
           <CardDescription>Tell us about your company and monthly advertising goals.</CardDescription>

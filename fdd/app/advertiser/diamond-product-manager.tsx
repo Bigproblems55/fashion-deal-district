@@ -181,8 +181,8 @@ export default function DiamondProductManager({ existing, settings }: { existing
                 <div className="mt-2 grid gap-3 sm:grid-cols-3">
                   {[
                     ['none', 'No frame', ''],
-                    ['frameAD1', 'Frame 1', '/images/frameAD1.svg'],
-                    ['framead2', 'Frame 2', '/images/framead2.svg'],
+                    ['frameAD1', 'Frame 1', '/images/frame1.webp'],
+                    ['framead2', 'Frame 2', '/images/frame2.webp'],
                   ].map(([v, l, src]) => (
                     <label
                       key={v}

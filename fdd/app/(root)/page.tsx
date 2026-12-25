@@ -45,33 +45,44 @@ const Homepage = async () =>{
     ? recommendedResult.value.map((product) => ({ ...product, ...getStorefrontPrices(product, useBrandPrice) }))
     : [];
   const featuredProduct = featuredProducts[0];
-  const wishlist = await getMyWishlistForProducts(recommendedProducts.map(product => product.id))
-    .catch(() => null);
   const movingProducts = recommendedProducts.slice(0, 12);
+  const selectedIds = new Set(movingProducts.map(product => product.id));
+  for (const product of latestProducts) {
+    if (movingProducts.length >= 12) break;
+    if (!selectedIds.has(product.id)) {
+      movingProducts.push({ ...product, ...getStorefrontPrices(product, useBrandPrice) });
+      selectedIds.add(product.id);
+    }
+  }
+  const wishlist = await getMyWishlistForProducts([...movingProducts, ...recommendedProducts.slice(12)].map(product => product.id))
+    .catch(() => null);
   return <>
     <section className="sole-hero">
-      <div className="sole-hero-copy">
-        <h1>Every sole.<br />Every shoe.<br /><em>Every journey.</em></h1>
-        <Link className="sole-shop" href="/search">Shop now →</Link>
-      </div>
+      <h1 className="sr-only">City style. Less spend.</h1>
+      <Link className="sole-shop" href="/search">Shop now</Link>
     </section>
-    <nav className="sole-categories" aria-label="Shop by footwear category">
-      {['Sneakers', 'Boots', 'Dress Shoes'].map((category) => (
-        <Link key={category} href={`/search?category=${encodeURIComponent(category)}`}>
-          <strong>{category}</strong><span>Shop now →</span>
+    <h2 className="district-heading">Shop by category</h2>
+    <nav className="sole-categories" aria-label="Shop by category">
+      {[
+        { category: 'Women', href: '/search?gender=Women' },
+        { category: 'Men', href: '/search?gender=Men' },
+        { category: 'Denim', href: '/search?q=denim' },
+      ].map(({ category, href }) => (
+        <Link key={category} href={href}>
+          <strong>{category} <span aria-hidden="true">→</span></strong>
         </Link>
       ))}
     </nav>
     <section id="new-arrivals"><ProductList data={latestProducts} title="New arrivals" /></section>
-    {featuredProducts.length > 0 && <ProductCarousel data={featuredProducts} />}
     <RecommendationCarousel
       products={movingProducts}
       wishlist={wishlist}
       title='More products to explore'
-      description='Explore more from our footwear collection'
+      description='Browse more from the collection'
       headingId='moving-product-line-heading'
       className='mb-10'
     />
+    {featuredProducts.length > 0 && <ProductCarousel data={featuredProducts} />}
     <AdvertiserBanner tier='Diamond' className='mb-6' />
     <AdvertiserBanner tier='Platinum' className='mb-6' />
     {featuredProduct && (

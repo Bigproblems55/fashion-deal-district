@@ -68,7 +68,7 @@ export default function ProductImages({ images, frame }: {
     );
   }
 
-  const framePath = frame === 'frameAD1' ? '/images/frameAD1.svg' : frame === 'framead2' ? '/images/framead2.svg' : null;
+  const framePath = frame === 'frameAD1' ? '/images/frame1.webp' : frame === 'framead2' ? '/images/frame2.webp' : null;
   return (
     <div className="space-y-4">
       <div ref={preview} className="scroll-mt-3 space-y-2">
@@ -76,7 +76,7 @@ export default function ProductImages({ images, frame }: {
           <DialogTrigger className="relative block w-full cursor-zoom-in" aria-label={`Enlarge ${label(selected).toLowerCase()}`}>
             <Preview key={selected} src={previewSrc} label={caption}
               className={cn('aspect-square max-h-[65dvh] w-full object-contain', framePath && 'p-[12%]')} />
-            {framePath && <Image src={framePath} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="pointer-events-none object-fill" />}
+            {framePath && <Image src={framePath} alt="" fill data-sponsored-frame="" sizes="(min-width: 768px) 40vw, 100vw" className="pointer-events-none object-fill" />}
           </DialogTrigger>
           <DialogContent className="max-h-[95dvh] overflow-auto p-2 sm:max-w-[95vw]">
             <DialogTitle className="px-4 pt-2 text-center">{caption}</DialogTitle>

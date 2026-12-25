@@ -1,20 +1,19 @@
 import Image from "next/image";
 import { CookieSettings } from './cookie-preferences';
-import { APP_NAME} from "@/lib/constants";
 import Link from "next/link";
 import AdvertiserBanner from '@/components/advertiser-banner';
 
 const Footer = async () =>{
     const currentYear = new Date().getFullYear();
-    return (<footer className="margframe">
+    return (<footer className="district-footer">
         <AdvertiserBanner tier='Bronze' className='px-5 pt-5' />
         <div className="flex flex-col items-center gap-3 p-5">
-            <Link href="/" aria-label="Sole Shoe Footwear home">
-                <Image src="/images/soleshoefootwearlogo.webp" width={88} height={88} alt="Sole Shoe Footwear" />
+            <Link href="/" aria-label="Fashion Deal District home">
+                <Image src="/images/whitebgLogo.webp" className="w-64 h-auto" width={2094} height={286} alt="Fashion Deal District" />
             </Link>
             <div className="flex-center gap-1">
                 {currentYear}{' '}
-                <span className="font-great-vibes text-xl">{APP_NAME}</span>
+                <span className="district-brand text-lg">Fashion Deal District</span>
                 . All Rights Reserved
             </div>
             <CookieSettings />

@@ -6,11 +6,31 @@ import { themeNames } from '@/lib/themes';
 import { ThemeProvider } from 'next-themes';
 import {Sonner} from "@/components/ui/sonner"; // TOaster is deprecated now uses sonner
 
-const montserrat = localFont({
-  src: [
-    { path: "../public/fonts/Montserrat-VariableFont_wght.ttf", weight: "100 900", style: "normal" },
-    { path: "../public/fonts/Montserrat-Italic-VariableFont_wght.ttf", weight: "100 900", style: "italic" },
-  ],
+const inter = localFont({
+  src: "../public/fonts/Inter_28pt-Regular.ttf",
+  variable: "--font-inter",
+  weight: "400",
+  display: "swap",
+});
+
+const anton = localFont({
+  src: "../public/fonts/Anton-Regular.ttf",
+  variable: "--font-anton",
+  weight: "400",
+  display: "swap",
+});
+
+const bebas = localFont({
+  src: "../public/fonts/BebasNeue-Regular.ttf",
+  variable: "--font-bebas",
+  weight: "400",
+  display: "swap",
+});
+
+const oswald = localFont({
+  src: "../public/fonts/Oswald-VariableFont_wght.ttf",
+  variable: "--font-oswald",
+  weight: "200 700",
   display: "swap",
 });
 
@@ -20,7 +40,7 @@ export const metadata: Metadata = {
     default: APP_NAME
   },
   description: APP_DESCRIPTION,
-  icons: { icon: '/images/soleshoefootwearlogo.webp', apple: '/images/soleshoefootwearlogo.webp' },
+  icons: { icon: '/images/whitebgLogo.webp', apple: '/images/whitebgLogo.webp' },
   metadataBase: new URL(SERVER_URL),
 };
 
@@ -28,8 +48,12 @@ export default function RootLayout({ children }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${montserrat.className} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${anton.variable} ${bebas.variable} ${oswald.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           themes={themeNames}
