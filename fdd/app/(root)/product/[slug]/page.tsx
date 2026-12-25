@@ -38,8 +38,8 @@ const loadRecommendations = cache(async (productId: string, useBrandPrice: boole
     const products = recommendations
         .filter(item => item.id !== productId)
         .slice(0, 20)
-        .map(({ id, name, slug, brand, category, images, ...prices }) => ({
-            id, name, slug, brand, category, images,
+        .map(({ id, name, slug, brand, category, images, stock, ...prices }) => ({
+            id, name, slug, brand, category, images, stock,
             ...getStorefrontPrices(prices, useBrandPrice),
         }));
     if (!products.length) return { products, wishlist: null };
@@ -151,7 +151,10 @@ const ProductDetailsPage = async (props: {
                             <Rating value={Number(product.rating)} />
                             <p>{product.numReviews} Reviews</p>
                         </div>
-                        <SalePrice price={price} salePrice={salePrice} />
+                        <div className="text-right">
+                            <SalePrice price={price} salePrice={salePrice} />
+                            <p className="text-sm">{product.stock} in stock</p>
+                          </div>
                     </Card>
                     {product.description && <Card className="gap-0 rounded-xl border py-0">
                         <h2 className="bg-muted/50 px-3 py-4 text-base font-semibold">Description</h2>
@@ -207,9 +210,9 @@ const ProductDetailsPage = async (props: {
                             <div className="mb-2 flex justify-between">
                                 <div>Status</div>
                                 {product.stock > 0 ?(
-                                    <Badge variant='outline'>In Stock</Badge>
+                                    <Badge variant='outline'>{product.stock} in stock</Badge>
                                 ):(
-                                    <Badge variant="destructive">Out of Stock</Badge>
+                                    <Badge variant="destructive">Out of stock (0)</Badge>
                                 )}
                             </div>
                             {product.stock > 0 && (

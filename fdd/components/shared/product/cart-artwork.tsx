@@ -5,8 +5,8 @@ export default function CartArtwork() {
     <Image
       src="/images/addtocart.webp"
       alt="Add to Cart"
-      width={1174}
-      height={248}
+      width={707}
+      height={177}
       sizes="(max-width: 640px) 65vw, 240px"
       className="mx-auto h-auto w-full max-w-60 transition hover:brightness-110"
     />

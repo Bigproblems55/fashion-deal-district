@@ -16,7 +16,7 @@ export default async function AdvertiserLayout({ children }: { children: ReactNo
       <header className="border-b bg-background">
         <div className="container mx-auto flex h-16 items-center px-4">
           <Link href="/" className="flex items-center gap-2 font-semibold">
-            <Image src="/images/soleshoefootwearlogo.webp" height={44} width={44} alt={APP_NAME} />
+            <Image src="/images/whitebgLogo.webp" width={152} height={21} alt={APP_NAME} />
             <span className="hidden sm:inline">Advertiser Dashboard</span>
           </Link>
           <div className="ml-auto"><Menu /></div>

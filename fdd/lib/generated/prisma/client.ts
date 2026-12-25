@@ -181,3 +181,13 @@ export type AdvertiserProductAddonSubmission = Prisma.AdvertiserProductAddonSubm
  * 
  */
 export type SeoSettings = Prisma.SeoSettingsModel
+/**
+ * Model WooProduct
+ * 
+ */
+export type WooProduct = Prisma.WooProductModel
+/**
+ * Model SupplierAllocation
+ * 
+ */
+export type SupplierAllocation = Prisma.SupplierAllocationModel

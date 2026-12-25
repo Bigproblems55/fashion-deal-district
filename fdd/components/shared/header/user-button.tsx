@@ -78,7 +78,7 @@ const UserButton = async() => {
                     </DropdownMenuItem>
                     {(user?.showWishlist ?? true) && (
                     <DropdownMenuItem>
-                        <Link href='/user/wishlist' className='w-full'>Wishlist</Link>
+                        <Link href='/user/wishlist' className='block w-full aspect-[4/1] bg-contain bg-center bg-no-repeat bg-[url(/images/favorites.webp)]'><span className='sr-only'>Wishlist</span></Link>
                     </DropdownMenuItem>
                     )}
                     {session.user.role !== 'admin' && (

@@ -480,6 +480,7 @@ export type ProductWhereInput = {
   pageFeaturedBannerWidth?: Prisma.IntFilter<"Product"> | number
   pageFeaturedBannerHeight?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  wooProduct?: Prisma.XOR<Prisma.WooProductNullableScalarRelationFilter, Prisma.WooProductWhereInput> | null
   orderItems?: Prisma.OrderItemListRelationFilter
   Review?: Prisma.ReviewListRelationFilter
   productViews?: Prisma.ProductViewListRelationFilter
@@ -521,6 +522,7 @@ export type ProductOrderByWithRelationInput = {
   pageFeaturedBannerWidth?: Prisma.SortOrder
   pageFeaturedBannerHeight?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  wooProduct?: Prisma.WooProductOrderByWithRelationInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
   Review?: Prisma.ReviewOrderByRelationAggregateInput
   productViews?: Prisma.ProductViewOrderByRelationAggregateInput
@@ -565,6 +567,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   pageFeaturedBannerWidth?: Prisma.IntFilter<"Product"> | number
   pageFeaturedBannerHeight?: Prisma.IntFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  wooProduct?: Prisma.XOR<Prisma.WooProductNullableScalarRelationFilter, Prisma.WooProductWhereInput> | null
   orderItems?: Prisma.OrderItemListRelationFilter
   Review?: Prisma.ReviewListRelationFilter
   productViews?: Prisma.ProductViewListRelationFilter
@@ -688,6 +691,7 @@ export type ProductCreateInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewCreateNestedManyWithoutProductInput
@@ -729,6 +733,7 @@ export type ProductUncheckedCreateInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductUncheckedCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewUncheckedCreateNestedManyWithoutProductInput
@@ -770,6 +775,7 @@ export type ProductUpdateInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUpdateManyWithoutProductNestedInput
@@ -811,6 +817,7 @@ export type ProductUncheckedUpdateInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUncheckedUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUncheckedUpdateManyWithoutProductNestedInput
@@ -1188,6 +1195,20 @@ export type ProductUpdateOneRequiredWithoutWishlistItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutWishlistItemsInput, Prisma.ProductUpdateWithoutWishlistItemsInput>, Prisma.ProductUncheckedUpdateWithoutWishlistItemsInput>
 }
 
+export type ProductCreateNestedOneWithoutWooProductInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWooProductInput, Prisma.ProductUncheckedCreateWithoutWooProductInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWooProductInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutWooProductNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWooProductInput, Prisma.ProductUncheckedCreateWithoutWooProductInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWooProductInput
+  upsert?: Prisma.ProductUpsertWithoutWooProductInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutWooProductInput, Prisma.ProductUpdateWithoutWooProductInput>, Prisma.ProductUncheckedUpdateWithoutWooProductInput>
+}
+
 export type ProductCreateWithoutOrderItemsInput = {
   seoTitle?: string | null
   seoDescription?: string | null
@@ -1223,6 +1244,7 @@ export type ProductCreateWithoutOrderItemsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductCreateNestedOneWithoutProductInput
   Review?: Prisma.ReviewCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
@@ -1263,6 +1285,7 @@ export type ProductUncheckedCreateWithoutOrderItemsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductUncheckedCreateNestedOneWithoutProductInput
   Review?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewUncheckedCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
@@ -1319,6 +1342,7 @@ export type ProductUpdateWithoutOrderItemsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUpdateOneWithoutProductNestedInput
   Review?: Prisma.ReviewUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
@@ -1359,6 +1383,7 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUncheckedUpdateOneWithoutProductNestedInput
   Review?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUncheckedUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1399,6 +1424,7 @@ export type ProductCreateWithoutReviewInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
@@ -1439,6 +1465,7 @@ export type ProductUncheckedCreateWithoutReviewInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductUncheckedCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewUncheckedCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
@@ -1495,6 +1522,7 @@ export type ProductUpdateWithoutReviewInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
@@ -1535,6 +1563,7 @@ export type ProductUncheckedUpdateWithoutReviewInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUncheckedUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUncheckedUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1575,6 +1604,7 @@ export type ProductCreateWithoutProductViewsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
@@ -1615,6 +1645,7 @@ export type ProductUncheckedCreateWithoutProductViewsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductUncheckedCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
   wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
@@ -1671,6 +1702,7 @@ export type ProductUpdateWithoutProductViewsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
@@ -1711,6 +1743,7 @@ export type ProductUncheckedUpdateWithoutProductViewsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUncheckedUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
   wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1751,6 +1784,7 @@ export type ProductCreateWithoutWishlistItemsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewCreateNestedManyWithoutProductInput
@@ -1791,6 +1825,7 @@ export type ProductUncheckedCreateWithoutWishlistItemsInput = {
   pageFeaturedBannerWidth?: number
   pageFeaturedBannerHeight?: number
   createdAt?: Date | string
+  wooProduct?: Prisma.WooProductUncheckedCreateNestedOneWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   Review?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
   productViews?: Prisma.ProductViewUncheckedCreateNestedManyWithoutProductInput
@@ -1847,6 +1882,7 @@ export type ProductUpdateWithoutWishlistItemsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUpdateManyWithoutProductNestedInput
@@ -1887,9 +1923,190 @@ export type ProductUncheckedUpdateWithoutWishlistItemsInput = {
   pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
   pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wooProduct?: Prisma.WooProductUncheckedUpdateOneWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   Review?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
   productViews?: Prisma.ProductViewUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutWooProductInput = {
+  seoTitle?: string | null
+  seoDescription?: string | null
+  id?: string
+  name: string
+  slug: string
+  supplierSku?: string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category: string
+  images?: Prisma.ProductCreateimagesInput | string[]
+  brand: string
+  color?: string
+  style?: string
+  gender?: string
+  description: string
+  stock: number
+  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  brandPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  salePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numReviews?: number
+  isFeatured?: boolean
+  sponsoredFrame?: string | null
+  diamondAdvertiserId?: string | null
+  adHidden?: boolean
+  diamondShippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  banner?: string | null
+  pageFeaturedBanner?: string | null
+  bannerWidth?: number
+  bannerHeight?: number
+  pageFeaturedBannerWidth?: number
+  pageFeaturedBannerHeight?: number
+  createdAt?: Date | string
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  Review?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  productViews?: Prisma.ProductViewCreateNestedManyWithoutProductInput
+  wishlistItems?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutWooProductInput = {
+  seoTitle?: string | null
+  seoDescription?: string | null
+  id?: string
+  name: string
+  slug: string
+  supplierSku?: string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category: string
+  images?: Prisma.ProductCreateimagesInput | string[]
+  brand: string
+  color?: string
+  style?: string
+  gender?: string
+  description: string
+  stock: number
+  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  brandPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  salePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numReviews?: number
+  isFeatured?: boolean
+  sponsoredFrame?: string | null
+  diamondAdvertiserId?: string | null
+  adHidden?: boolean
+  diamondShippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  banner?: string | null
+  pageFeaturedBanner?: string | null
+  bannerWidth?: number
+  bannerHeight?: number
+  pageFeaturedBannerWidth?: number
+  pageFeaturedBannerHeight?: number
+  createdAt?: Date | string
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  Review?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  productViews?: Prisma.ProductViewUncheckedCreateNestedManyWithoutProductInput
+  wishlistItems?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutWooProductInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWooProductInput, Prisma.ProductUncheckedCreateWithoutWooProductInput>
+}
+
+export type ProductUpsertWithoutWooProductInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutWooProductInput, Prisma.ProductUncheckedUpdateWithoutWooProductInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWooProductInput, Prisma.ProductUncheckedCreateWithoutWooProductInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutWooProductInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutWooProductInput, Prisma.ProductUncheckedUpdateWithoutWooProductInput>
+}
+
+export type ProductUpdateWithoutWooProductInput = {
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierSku?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  images?: Prisma.ProductUpdateimagesInput | string[]
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  style?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  brandPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  salePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numReviews?: Prisma.IntFieldUpdateOperationsInput | number
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sponsoredFrame?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diamondAdvertiserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diamondShippingFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageFeaturedBanner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
+  bannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
+  pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
+  pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  Review?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  productViews?: Prisma.ProductViewUpdateManyWithoutProductNestedInput
+  wishlistItems?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutWooProductInput = {
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierSku?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  images?: Prisma.ProductUpdateimagesInput | string[]
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  style?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  brandPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  salePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numReviews?: Prisma.IntFieldUpdateOperationsInput | number
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sponsoredFrame?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diamondAdvertiserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diamondShippingFee?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  banner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageFeaturedBanner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
+  bannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
+  pageFeaturedBannerWidth?: Prisma.IntFieldUpdateOperationsInput | number
+  pageFeaturedBannerHeight?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  Review?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  productViews?: Prisma.ProductViewUncheckedUpdateManyWithoutProductNestedInput
+  wishlistItems?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 
@@ -1985,6 +2202,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   pageFeaturedBannerWidth?: boolean
   pageFeaturedBannerHeight?: boolean
   createdAt?: boolean
+  wooProduct?: boolean | Prisma.Product$wooProductArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   Review?: boolean | Prisma.Product$ReviewArgs<ExtArgs>
   productViews?: boolean | Prisma.Product$productViewsArgs<ExtArgs>
@@ -2105,6 +2323,7 @@ export type ProductSelectScalar = {
 
 export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"seoTitle" | "seoDescription" | "id" | "name" | "slug" | "supplierSku" | "specifications" | "variants" | "category" | "images" | "brand" | "color" | "style" | "gender" | "description" | "stock" | "originalPrice" | "price" | "brandPrice" | "salePrice" | "rating" | "numReviews" | "isFeatured" | "sponsoredFrame" | "diamondAdvertiserId" | "adHidden" | "diamondShippingFee" | "banner" | "pageFeaturedBanner" | "bannerWidth" | "bannerHeight" | "pageFeaturedBannerWidth" | "pageFeaturedBannerHeight" | "createdAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  wooProduct?: boolean | Prisma.Product$wooProductArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   Review?: boolean | Prisma.Product$ReviewArgs<ExtArgs>
   productViews?: boolean | Prisma.Product$productViewsArgs<ExtArgs>
@@ -2117,6 +2336,7 @@ export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
+    wooProduct: Prisma.$WooProductPayload<ExtArgs> | null
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
     Review: Prisma.$ReviewPayload<ExtArgs>[]
     productViews: Prisma.$ProductViewPayload<ExtArgs>[]
@@ -2551,6 +2771,7 @@ readonly fields: ProductFieldRefs;
  */
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  wooProduct<T extends Prisma.Product$wooProductArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$wooProductArgs<ExtArgs>>): Prisma.Prisma__WooProductClient<runtime.Types.Result.GetResult<Prisma.$WooProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   orderItems<T extends Prisma.Product$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Review<T extends Prisma.Product$ReviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$ReviewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productViews<T extends Prisma.Product$productViewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$productViewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3008,6 +3229,25 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Products to delete.
    */
   limit?: number
+}
+
+/**
+ * Product.wooProduct
+ */
+export type Product$wooProductArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WooProduct
+   */
+  select?: Prisma.WooProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WooProduct
+   */
+  omit?: Prisma.WooProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WooProductInclude<ExtArgs> | null
+  where?: Prisma.WooProductWhereInput
 }
 
 /**

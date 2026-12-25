@@ -315,8 +315,8 @@ export default function ProductAddonSubmissionManager({
                 {(
                   [
                     ['none', 'No frame', ''],
-                    ['frameAD1', 'Frame 1', '/images/frameAD1.svg'],
-                    ['framead2', 'Frame 2', '/images/framead2.svg'],
+                    ['frameAD1', 'Frame 1', '/images/frame1.webp'],
+                    ['framead2', 'Frame 2', '/images/frame2.webp'],
                   ] as const
                 ).map(([value, label, src]) => (
                   <label

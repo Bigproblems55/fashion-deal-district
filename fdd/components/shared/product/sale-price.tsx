@@ -11,9 +11,9 @@ export default function SalePrice({ price, salePrice, className }: { price: stri
 
   return (
     <span className={cn('inline-flex flex-wrap items-center gap-2', className)}>
-      <Badge className="border-green-700 bg-green-600 text-white">Sale</Badge>
-      <span className="text-sm font-medium text-red-600 line-through decoration-2">{formatCurrency(original)}</span>
-      <span className="text-xl font-bold text-green-700">{formatCurrency(sale)}</span>
+      <Badge className="rounded-none border-red-700 bg-red-700 text-white">Sale</Badge>
+      <span className="text-sm font-medium text-muted-foreground line-through">{formatCurrency(original)}</span>
+      <span className="text-xl font-bold text-red-600">{formatCurrency(sale)}</span>
     </span>
   );
 }

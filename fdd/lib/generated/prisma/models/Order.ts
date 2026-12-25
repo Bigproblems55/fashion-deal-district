@@ -440,6 +440,7 @@ export type OrderWhereInput = {
   rewardPointsAwardedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   accountCreditDiscount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
   returnRequest?: Prisma.XOR<Prisma.ReturnRequestNullableScalarRelationFilter, Prisma.ReturnRequestWhereInput> | null
@@ -479,6 +480,7 @@ export type OrderOrderByWithRelationInput = {
   rewardPointsAwardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   accountCreditDiscount?: Prisma.SortOrder
+  supplierAllocations?: Prisma.SupplierAllocationOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.OrderItemOrderByRelationAggregateInput
   returnRequest?: Prisma.ReturnRequestOrderByWithRelationInput
@@ -521,6 +523,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   rewardPointsAwardedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   accountCreditDiscount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
   returnRequest?: Prisma.XOR<Prisma.ReturnRequestNullableScalarRelationFilter, Prisma.ReturnRequestWhereInput> | null
@@ -632,6 +635,7 @@ export type OrderCreateInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
@@ -671,6 +675,7 @@ export type OrderUncheckedCreateInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
@@ -706,6 +711,7 @@ export type OrderUpdateInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
@@ -745,6 +751,7 @@ export type OrderUncheckedUpdateInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
@@ -1129,6 +1136,20 @@ export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
 }
 
+export type OrderCreateNestedOneWithoutSupplierAllocationsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedCreateWithoutSupplierAllocationsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutSupplierAllocationsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutSupplierAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedCreateWithoutSupplierAllocationsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutSupplierAllocationsInput
+  upsert?: Prisma.OrderUpsertWithoutSupplierAllocationsInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutSupplierAllocationsInput, Prisma.OrderUpdateWithoutSupplierAllocationsInput>, Prisma.OrderUncheckedUpdateWithoutSupplierAllocationsInput>
+}
+
 export type OrderCreateWithoutUserInput = {
   shipmentTracking?: string | null
   shippingExtendedAt?: Date | string | null
@@ -1158,6 +1179,7 @@ export type OrderCreateWithoutUserInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackCreateNestedOneWithoutOrderInput
@@ -1195,6 +1217,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
@@ -1240,6 +1263,7 @@ export type OrderCreateWithoutQualifiedReferralInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
@@ -1278,6 +1302,7 @@ export type OrderUncheckedCreateWithoutQualifiedReferralInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
@@ -1380,6 +1405,7 @@ export type OrderUpdateWithoutQualifiedReferralInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
@@ -1418,6 +1444,7 @@ export type OrderUncheckedUpdateWithoutQualifiedReferralInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
@@ -1452,6 +1479,7 @@ export type OrderCreateWithoutCouponInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
@@ -1489,6 +1517,7 @@ export type OrderUncheckedCreateWithoutCouponInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
@@ -1550,6 +1579,7 @@ export type OrderCreateWithoutFeedbackInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
@@ -1588,6 +1618,7 @@ export type OrderUncheckedCreateWithoutFeedbackInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   qualifiedReferral?: Prisma.UserUncheckedCreateNestedOneWithoutReferralQualifiedOrderInput
@@ -1638,6 +1669,7 @@ export type OrderUpdateWithoutFeedbackInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
@@ -1676,6 +1708,7 @@ export type OrderUncheckedUpdateWithoutFeedbackInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   qualifiedReferral?: Prisma.UserUncheckedUpdateOneWithoutReferralQualifiedOrderNestedInput
@@ -1710,6 +1743,7 @@ export type OrderCreateWithoutReturnRequestInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   feedback?: Prisma.OrderFeedbackCreateNestedOneWithoutOrderInput
@@ -1748,6 +1782,7 @@ export type OrderUncheckedCreateWithoutReturnRequestInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
   qualifiedReferral?: Prisma.UserUncheckedCreateNestedOneWithoutReferralQualifiedOrderInput
@@ -1798,6 +1833,7 @@ export type OrderUpdateWithoutReturnRequestInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUpdateOneWithoutOrderNestedInput
@@ -1836,6 +1872,7 @@ export type OrderUncheckedUpdateWithoutReturnRequestInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
   qualifiedReferral?: Prisma.UserUncheckedUpdateOneWithoutReferralQualifiedOrderNestedInput
@@ -1870,6 +1907,7 @@ export type OrderCreateWithoutItemsInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationCreateNestedManyWithoutOrderInput
   user?: Prisma.UserCreateNestedOneWithoutOrdersInput
   returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackCreateNestedOneWithoutOrderInput
@@ -1908,6 +1946,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   rewardPointsAwardedAt?: Date | string | null
   createdAt?: Date | string
   accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedCreateNestedManyWithoutOrderInput
   returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
   feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
   qualifiedReferral?: Prisma.UserUncheckedCreateNestedOneWithoutReferralQualifiedOrderInput
@@ -1958,6 +1997,7 @@ export type OrderUpdateWithoutItemsInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUpdateOneWithoutOrderNestedInput
@@ -1996,6 +2036,171 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
+  returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
+  feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
+  qualifiedReferral?: Prisma.UserUncheckedUpdateOneWithoutReferralQualifiedOrderNestedInput
+}
+
+export type OrderCreateWithoutSupplierAllocationsInput = {
+  shipmentTracking?: string | null
+  shippingExtendedAt?: Date | string | null
+  delayRefundRequestedAt?: Date | string | null
+  delayRefundedAt?: Date | string | null
+  id?: string
+  guestEmail?: string | null
+  guestPhone?: string | null
+  guestAccessToken?: string | null
+  shippingAddress: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  paymentMethod: string
+  paymentResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stripeTaxCalculationId?: string | null
+  itemsPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shippingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsRedeemed?: number
+  pointsDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  couponCode?: string | null
+  couponPercentOff?: number | null
+  couponDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isPaid?: boolean
+  isDelivered?: boolean
+  deliveredAt?: Date | string | null
+  returnDeclinedAt?: Date | string | null
+  rewardPointsAwardedAt?: Date | string | null
+  createdAt?: Date | string
+  accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  user?: Prisma.UserCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  returnRequest?: Prisma.ReturnRequestCreateNestedOneWithoutOrderInput
+  feedback?: Prisma.OrderFeedbackCreateNestedOneWithoutOrderInput
+  coupon?: Prisma.CouponCreateNestedOneWithoutOrdersInput
+  qualifiedReferral?: Prisma.UserCreateNestedOneWithoutReferralQualifiedOrderInput
+}
+
+export type OrderUncheckedCreateWithoutSupplierAllocationsInput = {
+  shipmentTracking?: string | null
+  shippingExtendedAt?: Date | string | null
+  delayRefundRequestedAt?: Date | string | null
+  delayRefundedAt?: Date | string | null
+  id?: string
+  userId?: string | null
+  guestEmail?: string | null
+  guestPhone?: string | null
+  guestAccessToken?: string | null
+  shippingAddress: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  paymentMethod: string
+  paymentResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stripeTaxCalculationId?: string | null
+  itemsPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shippingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsRedeemed?: number
+  pointsDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  couponId?: string | null
+  couponCode?: string | null
+  couponPercentOff?: number | null
+  couponDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isPaid?: boolean
+  isDelivered?: boolean
+  deliveredAt?: Date | string | null
+  returnDeclinedAt?: Date | string | null
+  rewardPointsAwardedAt?: Date | string | null
+  createdAt?: Date | string
+  accountCreditDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  returnRequest?: Prisma.ReturnRequestUncheckedCreateNestedOneWithoutOrderInput
+  feedback?: Prisma.OrderFeedbackUncheckedCreateNestedOneWithoutOrderInput
+  qualifiedReferral?: Prisma.UserUncheckedCreateNestedOneWithoutReferralQualifiedOrderInput
+}
+
+export type OrderCreateOrConnectWithoutSupplierAllocationsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedCreateWithoutSupplierAllocationsInput>
+}
+
+export type OrderUpsertWithoutSupplierAllocationsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedUpdateWithoutSupplierAllocationsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedCreateWithoutSupplierAllocationsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutSupplierAllocationsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutSupplierAllocationsInput, Prisma.OrderUncheckedUpdateWithoutSupplierAllocationsInput>
+}
+
+export type OrderUpdateWithoutSupplierAllocationsInput = {
+  shipmentTracking?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingExtendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  delayRefundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  delayRefundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestAccessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stripeTaxCalculationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemsPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shippingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsRedeemed?: Prisma.IntFieldUpdateOperationsInput | number
+  pointsDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponPercentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  couponDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDelivered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnDeclinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
+  feedback?: Prisma.OrderFeedbackUpdateOneWithoutOrderNestedInput
+  coupon?: Prisma.CouponUpdateOneWithoutOrdersNestedInput
+  qualifiedReferral?: Prisma.UserUpdateOneWithoutReferralQualifiedOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutSupplierAllocationsInput = {
+  shipmentTracking?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingExtendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  delayRefundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  delayRefundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestAccessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingAddress?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  stripeTaxCalculationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemsPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shippingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsRedeemed?: Prisma.IntFieldUpdateOperationsInput | number
+  pointsDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponPercentOff?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  couponDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDelivered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returnDeclinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
   qualifiedReferral?: Prisma.UserUncheckedUpdateOneWithoutReferralQualifiedOrderNestedInput
@@ -2062,6 +2267,7 @@ export type OrderUpdateWithoutUserInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUpdateOneWithoutOrderNestedInput
@@ -2099,6 +2305,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
@@ -2198,6 +2405,7 @@ export type OrderUpdateWithoutCouponInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUpdateManyWithoutOrderNestedInput
   user?: Prisma.UserUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUpdateOneWithoutOrderNestedInput
@@ -2235,6 +2443,7 @@ export type OrderUncheckedUpdateWithoutCouponInput = {
   rewardPointsAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountCreditDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  supplierAllocations?: Prisma.SupplierAllocationUncheckedUpdateManyWithoutOrderNestedInput
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   returnRequest?: Prisma.ReturnRequestUncheckedUpdateOneWithoutOrderNestedInput
   feedback?: Prisma.OrderFeedbackUncheckedUpdateOneWithoutOrderNestedInput
@@ -2279,10 +2488,12 @@ export type OrderUncheckedUpdateManyWithoutCouponInput = {
  */
 
 export type OrderCountOutputType = {
+  supplierAllocations: number
   items: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplierAllocations?: boolean | OrderCountOutputTypeCountSupplierAllocationsArgs
   items?: boolean | OrderCountOutputTypeCountItemsArgs
 }
 
@@ -2294,6 +2505,13 @@ export type OrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the OrderCountOutputType
    */
   select?: Prisma.OrderCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountSupplierAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierAllocationWhereInput
 }
 
 /**
@@ -2335,6 +2553,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   rewardPointsAwardedAt?: boolean
   createdAt?: boolean
   accountCreditDiscount?: boolean
+  supplierAllocations?: boolean | Prisma.Order$supplierAllocationsArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   returnRequest?: boolean | Prisma.Order$returnRequestArgs<ExtArgs>
@@ -2449,6 +2668,7 @@ export type OrderSelectScalar = {
 
 export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"shipmentTracking" | "shippingExtendedAt" | "delayRefundRequestedAt" | "delayRefundedAt" | "id" | "userId" | "guestEmail" | "guestPhone" | "guestAccessToken" | "shippingAddress" | "paymentMethod" | "paymentResult" | "stripeTaxCalculationId" | "itemsPrice" | "shippingPrice" | "taxPrice" | "totalPrice" | "pointsRedeemed" | "pointsDiscount" | "couponId" | "couponCode" | "couponPercentOff" | "couponDiscount" | "isPaid" | "isDelivered" | "deliveredAt" | "returnDeclinedAt" | "rewardPointsAwardedAt" | "createdAt" | "accountCreditDiscount", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplierAllocations?: boolean | Prisma.Order$supplierAllocationsArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   returnRequest?: boolean | Prisma.Order$returnRequestArgs<ExtArgs>
@@ -2469,6 +2689,7 @@ export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
   objects: {
+    supplierAllocations: Prisma.$SupplierAllocationPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$OrderItemPayload<ExtArgs>[]
     returnRequest: Prisma.$ReturnRequestPayload<ExtArgs> | null
@@ -2901,6 +3122,7 @@ readonly fields: OrderFieldRefs;
  */
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supplierAllocations<T extends Prisma.Order$supplierAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$supplierAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.Order$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   returnRequest<T extends Prisma.Order$returnRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$returnRequestArgs<ExtArgs>>): Prisma.Prisma__ReturnRequestClient<runtime.Types.Result.GetResult<Prisma.$ReturnRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3364,6 +3586,30 @@ export type OrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Orders to delete.
    */
   limit?: number
+}
+
+/**
+ * Order.supplierAllocations
+ */
+export type Order$supplierAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierAllocation
+   */
+  select?: Prisma.SupplierAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierAllocation
+   */
+  omit?: Prisma.SupplierAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierAllocationInclude<ExtArgs> | null
+  where?: Prisma.SupplierAllocationWhereInput
+  orderBy?: Prisma.SupplierAllocationOrderByWithRelationInput | Prisma.SupplierAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierAllocationScalarFieldEnum | Prisma.SupplierAllocationScalarFieldEnum[]
 }
 
 /**

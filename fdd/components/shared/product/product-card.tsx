@@ -21,7 +21,7 @@ import { getCatalogPricing, getStorefrontPrices } from '@/lib/catalog-pricing';
 const getGridCart = cache(getMyCart);
 
 const ProductCard = async({product, viewCount: suppliedViewCount} :{product: Product; viewCount?: number;}) => {
-    const framePath = product.sponsoredFrame === 'frameAD1' ? '/images/frameAD1.svg' : product.sponsoredFrame === 'framead2' ? '/images/framead2.svg' : null;
+    const framePath = product.sponsoredFrame === 'frameAD1' ? '/images/frame1.webp' : product.sponsoredFrame === 'framead2' ? '/images/frame2.webp' : null;
     const showBrand = !/^cj\s*dropshipping$/i.test(product.brand.trim());
     const [useBrandPrice, [cartResult, viewCountResult, wishlistResult]] = await Promise.all([
       getCatalogPricing(),
@@ -37,11 +37,11 @@ const ProductCard = async({product, viewCount: suppliedViewCount} :{product: Pro
     const wishlist = wishlistResult.status === 'fulfilled'
       ? wishlistResult.value
       : { signedIn: false, enabled: true, isWishlisted: false };
-    return ( <Card className="relative w-full max-w-sm">
+    return ( <Card className="district-product relative w-full max-w-sm">
             {product.diamondAdvertiserId && <span className="absolute left-2 top-2 z-20 rounded bg-background/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Sponsored</span>}
             <WishlistButton productId={product.id} initialValue={wishlist.isWishlisted} signedIn={wishlist.signedIn}
               enabled={wishlist.enabled} className="absolute right-2 top-2 z-10 bg-background/90" />
-            <CardHeader className="p-0 items-center">
+            <CardHeader data-sale={Boolean(salePrice)} className="p-0 items-center">
                 <Link data-analytics-target={product.name} href={`/product/${product.slug}`} className="relative block w-full">
                 <Image
                   src={product.images[0]}
@@ -51,10 +51,10 @@ const ProductCard = async({product, viewCount: suppliedViewCount} :{product: Pro
                   priority={true}
                   className={framePath ? 'w-full p-[12%] object-contain' : 'w-full object-contain'}
                 />
-                {framePath && <Image src={framePath} alt="" fill sizes="384px" className="pointer-events-none object-fill" aria-hidden="true" />}
+                {framePath && <Image src={framePath} alt="" fill data-sponsored-frame="" sizes="384px" className="pointer-events-none object-fill" aria-hidden="true" />}
                 </Link>
                 </CardHeader>
-                <CardContent className="p-4 grid gap-4">
+                <CardContent className="px-1 py-2 grid gap-3">
                     {showBrand && <div className="text-xs">{product.brand}</div>}
                     <Link data-analytics-target={product.name} href={`/product/${product.slug}`}>
                     <h2 className={`text-sm ${product.diamondAdvertiserId ? 'font-bold' : 'font-medium'}`}>
@@ -64,15 +64,18 @@ const ProductCard = async({product, viewCount: suppliedViewCount} :{product: Pro
                     <div className="flex-between gap-4">
                         <Rating value={Number(product.rating)} />
                         {product.stock > 0 ? (
-                        <SalePrice price={price} salePrice={salePrice} />
+                        <div className="text-right">
+                            <SalePrice price={price} salePrice={salePrice} />
+                            <p className="text-sm">{product.stock} in stock</p>
+                          </div>
                         ): (
-                            <p className="text-destructive">Out of Stock</p>
+                            <p className="text-destructive">Out of stock (0)</p>
                         )
                     }
                     
                     </div>
                     <div>
-                        {!showBrand ? (
+                        {product.stock <= 0 ? null : !showBrand ? (
                             <Link href={`/product/${product.slug}`} className="block" aria-label={`Choose a style to add ${product.name} to cart`}>
                                 <CartArtwork />
                             </Link>

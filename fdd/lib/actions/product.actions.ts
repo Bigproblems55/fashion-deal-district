@@ -6,7 +6,7 @@ import { eproloDetails } from '@/lib/eprolo-details.mjs';
 import { footwearCategory, isCollection, type Collection } from '@/lib/collection';
 import { requireAdmin } from '@/lib/auth-guard';
 import { cache } from 'react';
-import { alternateCategories, mixedPage } from '@/lib/product-mix';
+import { alternateCategories, availableFirstPage } from '@/lib/product-mix';
 import { prisma } from '@/db/prisma';
 import { convertToPlainObject, formatError } from '../utils';
 import { LATEST_PRODUCTS_LIMIT } from '../constants';
@@ -52,8 +52,8 @@ async function productsInOrder(ids: string[]) {
 }
 
 const homeCandidates = cache(() => withPrismaRetry(() => prisma.product.findMany({
-  where: { adHidden: false, stock: { gt: 0 } },
-  select: { id: true, category: true, brand: true, rating: true },
+  where: { adHidden: false },
+  select: { id: true, category: true, brand: true, rating: true, stock: true },
   orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
 })));
 
@@ -61,7 +61,8 @@ const latestSelection = cache(async () => {
   const products = await homeCandidates();
   const categoryOrder = new Map(shuffle([...new Set(products.map(p => p.category))]).map((name, i) => [name, i]));
   const grouped = [...products].sort((a, b) => categoryOrder.get(a.category)! - categoryOrder.get(b.category)!);
-  return alternateCategories(grouped).slice(0, LATEST_PRODUCTS_LIMIT);
+  const mixed = alternateCategories(grouped);
+  return [...mixed.filter(p => p.stock > 0), ...mixed.filter(p => p.stock <= 0)].slice(0, LATEST_PRODUCTS_LIMIT);
 });
 
 export async function getLatestProducts() {
@@ -88,7 +89,14 @@ export async function getRecommendedProducts(limit = RECOMMENDATION_LIMIT) {
   const take = Math.min(MAX_RECOMMENDATION_LIMIT, Math.max(10, Math.floor(limit)));
   const candidates = await homeCandidates();
   const latest = new Set((await latestSelection()).map(p => p.id));
-  const products = candidates.filter(p => !latest.has(p.id));
+  const available = candidates.filter(p => p.stock > 0);
+  const fresh = available.filter(p => !latest.has(p.id));
+  // Reuse available arrivals rather than recommending sold-out alternatives.
+  const products = fresh.length >= take ? fresh : [
+    ...fresh,
+    ...available.filter(p => latest.has(p.id)).slice(0, take - fresh.length),
+    ...candidates.filter(p => p.stock <= 0 && !latest.has(p.id)).slice(0, Math.max(0, take - available.length)),
+  ];
   const randomMix = async () => {
     const selection = alternateCategories(shuffle(products)).slice(0, take);
     return convertToPlainObject(await productsInOrder(selection.map(p => p.id)));
@@ -430,12 +438,26 @@ export async function updateProduct(data: z.infer<typeof updateProductSchema>) {
     return { success: false, message: formatError(error) };
   }
 }
-function collectionStock(gender: Collection) {
-  return { gender, stock: { gt: 0 }, adHidden: false };
-}
+// Imported stock often has only the default Unisex tag. Whole-word matches
+// keep "men" distinct from "women"; the title takes precedence over category.
+const collectionFilter = cache(async (gender: Collection): Promise<Prisma.ProductWhereInput> => {
+  const men = String.raw`\m(men|mens|man|male|gentlemen)\M`;
+  const women = String.raw`\m(women|womens|woman|female|ladies|lady)\M`;
+  const kids = String.raw`\m(kids?|children|child|babies|baby|toddlers?|infants?|newborns?|boys|girls|youth|boy's|girl's)\M`;
+  const audience = gender === 'Men' ? men : women;
+  const opposite = gender === 'Men' ? women : men;
+  const match = gender === 'Kids'
+    ? Prisma.sql`(name || ' ' || category) ~* ${kids}`
+    : Prisma.sql`(name || ' ' || category) !~* ${kids}
+        AND name !~* ${opposite}
+        AND (name ~* ${audience} OR (category ~* ${audience} AND category !~* ${opposite}))`;
+  const rows = await prisma.$queryRaw<{ id: string }[]>`SELECT id FROM "Product"
+    WHERE NOT "adHidden" AND (gender = ${gender} OR (gender = 'Unisex' AND (${match})))`;
+  return { id: { in: rows.map(row => row.id) } };
+});
 
 const getCachedCategories = cache(async (gender?: string) => prisma.product.groupBy({
-    where: isCollection(gender) ? collectionStock(gender) : {},
+    where: isCollection(gender) ? await collectionFilter(gender) : {},
     by: ['category'],
     _count: true
   }));
@@ -500,7 +522,9 @@ export async function getAllProducts({
 }) {
   // Query filter
   const queryFilter: Prisma.ProductWhereInput =
-    query && query !== 'all'
+    query?.trim().toLowerCase() === 'denim'
+      ? { name: { contains: 'denim', mode: 'insensitive' } }
+      : query && query !== 'all'
       ? { OR: ['name', 'brand', 'category', 'color', 'style', 'gender'].map((field) => ({
           [field]: { contains: query, mode: 'insensitive' },
         })) as Prisma.ProductWhereInput[] }
@@ -514,7 +538,7 @@ export async function getAllProducts({
   const attributeFilters: Prisma.ProductWhereInput = {
     ...(color && color !== 'all' ? { color } : {}),
     ...(style && style !== 'all' ? { style } : {}),
-    ...(isCollection(gender) ? collectionStock(gender) : gender && gender !== 'all' ? { gender } : {}),
+    ...(isCollection(gender) ? await collectionFilter(gender) : gender && gender !== 'all' ? { gender } : {}),
   };
 
   // Price filter
@@ -555,17 +579,18 @@ export async function getAllProducts({
     const candidates = await withPrismaRetry(() => prisma.product.findMany({
       where: filters,
       orderBy: priceSort || sort === 'mixed' ? { id: 'asc' } : orderBy,
-      select: { id: true, category: true, price: true, salePrice: true, brandPrice: true },
+      select: { id: true, category: true, stock: true, price: true, salePrice: true, brandPrice: true },
     }));
     const [min, max] = priceFilter.price && price ? price.split('-').map(Number) : [-Infinity, Infinity];
     const priced = candidates.map((product) => ({
       id: product.id,
       category: product.category,
+      stock: product.stock,
       price: Number(useBrandPrice ? getStorefrontPrices(product, true).unitPrice : product.price),
     })).filter(({ price }) => price >= min && price <= max);
     if (priceSort) priced.sort((a, b) => sort === 'lowest' ? a.price - b.price : b.price - a.price);
     const selection = sort === 'mixed'
-      ? mixedPage(priced, limit, page, mixSeed)
+      ? availableFirstPage(priced, limit, page, mixSeed)
       : priced.slice(offset, offset + limit);
     return {
       data: await productsInOrder(selection.map(product => product.id)),

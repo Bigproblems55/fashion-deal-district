@@ -10,8 +10,8 @@ export type SponsoredProductDisplay = {
 };
 
 const framePaths: Record<string, string> = {
-  frameAD1: '/images/frameAD1.svg',
-  framead2: '/images/framead2.svg',
+  frameAD1: '/images/frame1.webp',
+  framead2: '/images/frame2.webp',
 };
 
 export default function SponsoredProductCard({ product, preview = false, previewDetails }: { product: SponsoredProductDisplay; preview?: boolean; previewDetails?: React.ReactNode }) {
@@ -22,7 +22,7 @@ export default function SponsoredProductCard({ product, preview = false, preview
       <CardHeader className={preview ? "p-0" : "p-0 max-md:w-28 max-md:shrink-0"}>
         <div className="relative aspect-[4/5] w-full bg-muted/20">
           <Image src={product.imageUrl} alt={product.productName} fill className={framePath ? 'object-contain p-[12%]' : 'object-contain p-4'} unoptimized />
-          {framePath && <Image src={framePath} alt="" fill className="pointer-events-none z-10 h-full w-full object-fill" aria-hidden="true" />}
+          {framePath && <Image src={framePath} alt="" fill data-sponsored-frame="" className="pointer-events-none z-10 h-full w-full object-fill" aria-hidden="true" />}
         </div>
       </CardHeader>
       <CardContent className="p-4">
